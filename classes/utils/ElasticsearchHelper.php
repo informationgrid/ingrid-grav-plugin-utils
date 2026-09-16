@@ -39,6 +39,8 @@ class ElasticsearchHelper
                         }
                     }
                 }
+            } else if (property_exists($esHit, $key)) {
+                $tmpValue = $esHit->$key;
             }
         }
         if (is_string($tmpValue)) {
@@ -110,6 +112,8 @@ class ElasticsearchHelper
                         }
                     }
                 }
+            } else if (property_exists($esHit, $key)) {
+                $tmpValue = $esHit->$key;
             }
         }
         return self::toArray($tmpValue) ?? [];
