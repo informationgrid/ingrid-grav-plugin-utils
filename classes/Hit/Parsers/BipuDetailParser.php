@@ -76,7 +76,7 @@ class BipuDetailParser
         try {
             $websites = array_filter(
                 $json->references ?? [],
-                fn($ref) => $ref->type->key === 'website',
+                fn($ref) => $ref->type === 'website',
             );
             return empty($websites) ? null : $websites[0]->url;
         } catch (\Throwable $e) {
