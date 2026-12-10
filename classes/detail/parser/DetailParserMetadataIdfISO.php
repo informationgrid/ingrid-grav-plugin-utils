@@ -140,7 +140,7 @@ class DetailParserMetadataIdfISO
     {
 
         $regionKey = null;
-        if (IdfHelper::getNodeValue($node, "./idf:regionKey") !== null) {
+        if (IdfHelper::getNode($node, "./idf:regionKey") !== null) {
             $regionKey = array(
                 "key" => IdfHelper::getNodeValue($node, "./idf:regionKey/key"),
                 "url" => IdfHelper::getNodeValue($node, "./idf:regionKey/url")
