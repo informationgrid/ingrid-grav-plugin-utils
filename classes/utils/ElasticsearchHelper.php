@@ -2,6 +2,8 @@
 
 namespace Grav\Plugin;
 
+use function PHPUnit\Framework\isFloat;
+
 class ElasticsearchHelper
 {
 
@@ -11,6 +13,20 @@ class ElasticsearchHelper
             return (array) $esHit;
         return array($esHit);
 
+    }
+
+    public static function exists(\stdClass $esHit, string $key): bool
+    {
+        if (property_exists($esHit, $key)) {
+            return true;
+        }
+        if (property_exists($esHit, '_source')) {
+            $tmpSource = $esHit->_source;
+            if (property_exists($tmpSource, $key)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static function getValue(\stdClass $esHit, string $key): mixed

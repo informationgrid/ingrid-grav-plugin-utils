@@ -34,6 +34,7 @@ class HitParser
         $hit->references = Reference::parse(ElasticsearchHelper::getValueArray($esHit, 'references'));
         $hit->fulltext = ElasticsearchHelper::getValueArray($esHit, 'fulltext');
         $hit->exports = Exports::parse(ElasticsearchHelper::getValue($esHit, 'exports'));
+        $hit->tags = ElasticsearchHelper::getValueArray($esHit, 'tags');
         return $hit;
     }
 

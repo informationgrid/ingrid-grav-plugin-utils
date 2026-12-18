@@ -11,7 +11,7 @@ class Spatial
 
     public function __construct(
         public ?string $name,
-        public ?Geometry $geometry,
+        public ?\stdClass $geometry,
         public ?array $bbox,
         public ?array $wkt,
         public ?array $toponym,
@@ -25,7 +25,7 @@ class Spatial
         $array = [];
         foreach ($entries as $entry) {
             $name = ElasticsearchHelper::getValue($entry, 'name') ?? null;
-            $geometry = Geometry::parse(ElasticsearchHelper::getValueArray($entry, 'geometry'));
+            $geometry = ElasticsearchHelper::getValue($entry, 'geometry');
             $bbox = ElasticsearchHelper::getValueArray($entry, 'bbox') ?? null;
             $wkt = ElasticsearchHelper::getValueArray($entry, 'wkt') ?? null;
             $toponym = ElasticsearchHelper::getValueArray($entry, 'toponym') ?? null;

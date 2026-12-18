@@ -131,5 +131,6 @@ use AllowDynamicProperties;
     public function __construct(string $uuid)
     {
         $this->uuid = $uuid;
+        $this->class = "METADATA";
     }
 }

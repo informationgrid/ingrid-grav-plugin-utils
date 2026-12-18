@@ -6,9 +6,10 @@ use Grav\Plugin\ElasticsearchHelper;
 
 class DateRange {
 
+    public ?string $gte;
+    public ?string $lte;
+
     public function __construct(
-        public ?string $gte,
-        public ?string $lte,
     )
     {
     }
@@ -16,9 +17,10 @@ class DateRange {
     public static function parse(?\stdClass $entry): self|null
     {
         if (isset($entry)) {
-            $gte = ElasticsearchHelper::getValue($entry, 'gte') ?? null;
-            $lte = ElasticsearchHelper::getValue($entry, 'lte') ?? null;
-            return new self($gte, $lte);
+            $data_range = new self();
+            $data_range->gte = ElasticsearchHelper::getValue($entry, 'gte') ?? null;
+            $data_range->lte = ElasticsearchHelper::getValue($entry, 'lte') ?? null;
+            return $data_range;
         }
         return null;
     }

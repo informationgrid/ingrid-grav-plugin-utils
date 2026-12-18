@@ -158,6 +158,7 @@ class CodelistHelper
         }
         return self::getCodelistEntry($codelistIds, $entryId, $lang);
     }
+
     public static function getCodelistEntryByCompare(array $codelistIds, string $entryId, string $lang, bool $addEqual = true): ?string
     {
         if (is_array($codelistIds)) {
@@ -237,7 +238,7 @@ class CodelistHelper
                         $provider['ident'] = $ident;
                         $provider['url'] = $url;
                         if (isset($partners[$partnerKey])) {
-                            $partners[$partnerKey]['providers'][$id]= $provider;
+                            $partners[$partnerKey]['providers'][$id] = $provider;
                         }
                     }
                 }
@@ -275,9 +276,9 @@ class CodelistHelper
     private static function getCodelist(string $codelistId): ?\SimpleXMLElement
     {
         try {
-            if (($response = HttpHelper::getFileContent('user-data://codelists/codelist_' . $codelistId . '.xml')) !== false){
+            if (($response = HttpHelper::getFileContent('user-data://codelists/codelist_' . $codelistId . '.xml')) !== false) {
                 return simplexml_load_string($response);
-                }
+            }
         } catch (\Throwable $th) {
         }
         return null;
@@ -296,7 +297,7 @@ class CodelistHelper
     {
         $tmpNode = $node->xpath($xpath);
         if ($tmpNode) {
-            return (string) $tmpNode[0];
+            return (string)$tmpNode[0];
         }
         return null;
     }
@@ -308,6 +309,15 @@ class CodelistHelper
             return $tmpNode;
         }
         return [];
+    }
+
+    public static function splitCodelistValue(string $codelistValue): array
+    {
+        $split = explode("/", $codelistValue);
+        return [
+            "list" => $split[2],
+            "key" => $split[3]
+        ];
     }
 
     private static function checkXpathQuote(string $value): string

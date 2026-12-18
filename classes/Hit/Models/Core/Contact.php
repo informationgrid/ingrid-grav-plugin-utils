@@ -10,9 +10,11 @@ class Contact
 {
 
     public function __construct(
+        public ?string                        $id,
         public ?string                        $role,
         public ?string                        $name,
-        public ?array                         $communications, // Communication
+        /** @var Communication[] $communications */
+        public ?array                         $communications,
         public ?string                        $street,
         public ?string                        $code,
         public ?string                        $pocode,
@@ -29,6 +31,7 @@ class Contact
     {
         $array = [];
         foreach ($entries as $entry) {
+            $id = ElasticsearchHelper::getValue($entry, 'id') ?? null;
             $role = ElasticsearchHelper::getValue($entry, 'role') ?? null;
             $name = ElasticsearchHelper::getValue($entry, 'name') ?? null;
             $communications = Communication::parse(ElasticsearchHelper::getValueArray($entry, 'communications'));
@@ -41,6 +44,7 @@ class Contact
             $administrative_area = ElasticsearchHelper::getValue($entry, 'administrative_area') ?? null;
             $uuid = ElasticsearchHelper::getValue($entry, 'uuid') ?? null;
             $array[] = new self(
+                $id,
                 $role,
                 $name,
                 $communications,

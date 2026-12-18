@@ -13,7 +13,6 @@ class Metadata
     public function __construct(
 
         public ?string         $data_type,
-        public ?string         $document_type,
         public ?string         $created,
         public ?string         $modified,
         public ?string         $issued,
@@ -26,7 +25,6 @@ class Metadata
     public static function parse(\stdClass $entry): self
     {
         $data_type = ElasticsearchHelper::getValue($entry, 'data_type') ?? null;
-        $document_type = ElasticsearchHelper::getValue($entry, 'document_type') ?? null;
         $created = ElasticsearchHelper::getValue($entry, 'created') ?? null;
         $modified = ElasticsearchHelper::getValue($entry, 'modified') ?? null;
         $issued = ElasticsearchHelper::getValue($entry, 'issued') ?? null;
@@ -36,7 +34,6 @@ class Metadata
         $datasource = Datasource::parse(ElasticsearchHelper::getValue($entry, 'datasource') ?? null);
         return new self(
             $data_type,
-            $document_type,
             $created,
             $modified,
             $issued,
