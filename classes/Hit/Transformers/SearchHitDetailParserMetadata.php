@@ -117,10 +117,11 @@ class SearchHitDetailParserMetadata
                     $array[] = [
                         "uuid" => $uuid,
                         "title" => $title,
-                        "type" => $cross_reference->document_type,
+                        "type" => $cross_reference->document_type ?? null,
                         "typeName" => CodelistHelper::getCodelistEntry(['8000'], $cross_reference->document_type, 'de'),
-                        "serviceType" => $reference->content_type,
-                        "kind" => "reference",
+                        "serviceType" => $cross_reference->content_type ?? null,
+                        "description" => $cross_reference->description ?? null,
+                        "kind" => "object",
                     ];
                 }
             }

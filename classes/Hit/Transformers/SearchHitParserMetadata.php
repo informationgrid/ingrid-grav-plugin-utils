@@ -104,7 +104,7 @@ class SearchHitParserMetadata
                         "title" => $title,
                         "type" => $cross_reference->document_type,
                         "typeName" => CodelistHelper::getCodelistEntry(['8000'], $cross_reference->document_type, 'de'),
-                        "serviceType" => $reference->content_type,
+                        "serviceType" => $cross_reference->content_type,
                         "kind" => "reference",
                     ];
                 }
